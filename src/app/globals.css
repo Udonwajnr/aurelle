@@ -1,26 +1,85 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-sage: #a3b59a;
+  --color-forest: #304638;
+  --color-ivory: #f7f4ec;
+  --color-beige: #e8ddcc;
+  --color-gold: #c6ad7b;
+  /* Form errors only. */
+  --color-clay: #8a3a2b;
+
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-marcellus);
+  --font-sans: var(--font-lato);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Landscape screens with room for the headline beside the portrait. */
+@custom-variant wide (@media (min-width: 64rem) and (min-aspect-ratio: 5/4));
+
+:root {
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --header: 5rem;
+
+  /*
+   * Height of the stone tabletop in the hero photo. The image is 1376x768 and
+   * the table edge sits 82px from the bottom, so whichever axis object-cover
+   * scales by, the edge lands at the larger of these two values.
+   */
+  --ledge: max(10.68svh, 5.96vw);
+}
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    scroll-padding-top: var(--header);
+  }
+
+  body {
+    color: var(--color-forest);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  /* The browser's own clear button is blue and off-brand. */
+  ::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  ::selection {
+    background: var(--color-forest);
+    color: var(--color-ivory);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Room for descenders inside the clipped lines SplitText creates. */
+.reveal-line-mask {
+  margin-bottom: -0.2em;
+  padding-bottom: 0.2em;
+}
+
+/* Start states for the hero entrance, so nothing flashes before GSAP runs. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-hero-line] {
+    transform: translateY(110%);
+  }
+
+  [data-hero-fade] {
+    opacity: 0;
+  }
+}
+
+/* Native select with the same thin chevron as the navigation. */
+@utility select-arrow {
+  appearance: none;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23304638' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
+    no-repeat right 0.5rem center;
 }
